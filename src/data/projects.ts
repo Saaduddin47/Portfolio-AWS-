@@ -81,4 +81,41 @@ export const projects: Project[] = [
     tech: ["AWS", "Documentation"],
     github: "https://github.com/Saaduddin47/AWS-Projects-CCP-Exam-Help",
   },
+  {
+    title: "rp-judge: Distilling a 120B LLM into a 1.5B Evidence Judge",
+    description:
+      "Fine-tuned Qwen2.5-1.5B (LoRA) with labels from gpt-oss-120b to replace the 4B evidence-judge step in an agentic RAG assistant — the distilled student matches or slightly exceeds its teacher (79.6% vs 70.9% accuracy, p = 0.009) and maintained answer quality (87.9% vs 84.5%, within noise). Trained on a free Kaggle T4 from 40 CC-BY arXiv papers split by paper to prevent leakage, with a teacher audit (kappa 0.63, 217 corrected labels); exported to GGUF (Q8/Q4) and served through Ollama behind a custom LLMOps gateway with deadlines, JSON mode and fallback. Honest limitation: false-sufficient rate is 26.8% vs 23.8% for the old judge.",
+    metric: "median time per question 29 s → 6 s on GPU · 58 s → 29 s per judge call on CPU",
+    tech: [
+      "Python",
+      "LoRA",
+      "Unsloth",
+      "Qwen2.5",
+      "Ollama",
+      "GGUF",
+      "RAG",
+      "Qdrant",
+      "Streamlit",
+    ],
+    github: "https://github.com/Saaduddin47/rp-judge",
+    live: "https://ollama.com/ahsanashlad2011/rp-judge",
+  },
+  {
+    title: "Abode Software: Automated CI/CD Pipeline on AWS",
+    description:
+      "GitHub push to production with no manual steps — CodeBuild and Jenkins build and smoke-test a Docker image, push it to Amazon ECR, and the image is deployed to a production EC2 instance through AWS Systems Manager; master deploys, develop builds and tests only. Jenkins declarative pipeline with master-gated prod, IAM instance roles instead of stored keys, Ansible-configured production host, and a multi-region ECR/SSM setup — including fixes for buildspec YAML errors, Jenkins Docker permissions and GitHub SSH host keys. Honest limitation: uses the mutable latest tag, with no health check or rollback yet.",
+    metric: "git push → production with zero manual steps",
+    tech: [
+      "Jenkins",
+      "AWS CodeBuild",
+      "ECR",
+      "EC2",
+      "SSM",
+      "IAM",
+      "Docker",
+      "Ansible",
+      "GitHub",
+    ],
+    github: "https://github.com/Saaduddin47/website",
+  },
 ];
